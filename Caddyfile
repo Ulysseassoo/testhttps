@@ -1,0 +1,10 @@
+# Configuration Caddy pour HTTPS avec mkcert
+localhost {
+    tls /certs/localhost.pem /certs/localhost-key.pem
+    reverse_proxy app:3000
+}
+
+# Redirection HTTP vers HTTPS
+http://localhost {
+    redir https://localhost{uri}
+}
